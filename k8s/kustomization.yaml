@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - base/job/
+  # - cronjob/
+
+commonLabels:
+  uds.defenseunicorns.com/compliance-env: "staging"
+
+namespace: "compliance-staging"
+
+nameSuffix: "-staging"
+
+commonAnnotations:
+  uds.defenseunicorns.com/compliance-env: "staging"
+
+images:
+  - name: compliance
+    newName: on-demand-compliance
+    newTag: dev

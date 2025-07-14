@@ -1,0 +1,32 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: compliance
+spec:
+  template:
+    metadata:
+      labels:
+        zarf.dev/agent: ignore
+    spec:
+      serviceAccountName: compliance
+      volumes:
+        - name: vite-temp
+          emptyDir: {}
+        - name: compliance-artifact
+          emptyDir: {}
+      containers:
+        - image: compliance:dev
+          name: compliance
+          volumeMounts:
+            - name: vite-temp
+              mountPath: /app/node_modules/.vite-temp
+            - name: compliance-artifact
+              mountPath: /tmp/compliance-artifact
+          env:
+            - name: VITE_CACHE_DIR
+              value: /tmp/.vite
+          command:
+            ["/bin/sh", "-c", "node_modules/vitest/vitest.mjs run --cache /tmp/.vite src/*.test.ts"]
+          resources: {}
+      restartPolicy: Never
+status: {}

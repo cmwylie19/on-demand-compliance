@@ -1,0 +1,41 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: compliance
+spec:
+  jobTemplate:
+    metadata:
+      name: compliance
+    spec:
+      template:
+        metadata:
+          labels:
+            app: compliance
+        spec:
+          serviceAccountName: compliance
+          volumes:
+            - name: vite-temp
+              emptyDir: {}
+            - name: compliance-artifact
+              emptyDir: {}
+          containers:
+            - image: on-demand-compliance:dev
+              name: compliance
+              command:
+                [
+                  "/bin/sh",
+                  "-c",
+                  "node_modules/vitest/vitest.mjs run --cache /tmp/.vite src/*.test.ts",
+                ]
+              resources: {}
+              env:
+                - name: VITE_CACHE_DIR
+                  value: /tmp/.vite
+              volumeMounts:
+                - name: vite-temp
+                  mountPath: /app/node_modules/.vite-temp
+                - name: compliance-artifact
+                  mountPath: /tmp/compliance-artifact
+          restartPolicy: OnFailure
+  schedule: 0 0 * * *
+status: {}

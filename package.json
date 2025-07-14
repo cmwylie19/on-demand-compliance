@@ -1,0 +1,42 @@
+{
+  "name": "on-demand-compliance",
+  "version": "0.0.0",
+  "description": "",
+  "main": "vitest.config.js",
+  "scripts": {
+    "build:image:prod": "docker buildx build --output type=docker --tag compliance:prod .",
+    "format:check": "eslint src && prettier . --check",
+    "format:fix": "eslint --fix src && prettier . --write",
+    "prepare": "if [ \"$NODE_ENV\" != 'production' ]; then husky; fi",
+    "test": "npx vitest run src/*.test.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/defenseunicorns/on-demand-compliance.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/defenseunicorns/on-demand-compliance/issues"
+  },
+  "homepage": "https://github.com/defenseunicorns/on-demand-compliance#readme",
+  "devDependencies": {
+    "@commitlint/cli": "^19.8.1",
+    "@commitlint/config-conventional": "^19.8.1",
+    "@eslint/eslintrc": "^3.3.1",
+    "@typescript-eslint/eslint-plugin": "^8.36.0",
+    "eslint": "^9.30.1",
+    "eslint-plugin-jsdoc": "^51.3.4",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.1.2",
+    "prettier": "^3.6.2",
+    "typescript": "^5.8.3"
+  },
+  "dependencies": {
+    "compliance-reporter": "^0.1.1",
+    "kubernetes-fluent-client": "^3.8.0",
+    "vitest": "^3.2.4"
+  }
+}
