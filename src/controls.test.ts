@@ -34,10 +34,13 @@ describe("KSI Continuous Scanning", () => {
   it("does not allow privilege escalation", async () => {
     const controlMessage = "Privilege escalation is disallowed.";
     try {
-      await K8s(kind.Pod).Apply({
+      const po = await K8s(kind.Pod).Apply({
         metadata: {
           name: "escalated-pod",
           namespace: NAMESPACE,
+          labels: {
+            "zarf.dev/agent": "ignore",
+          },
         },
         spec: {
           containers: [
@@ -51,6 +54,7 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
+      expect(po).toBeUndefined();
       mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
     } catch (error) {
       expect(error).toBeDefined();
@@ -61,10 +65,13 @@ describe("KSI Continuous Scanning", () => {
   it("does not allow containers to run as root", async () => {
     const controlMessage = "Containers must not run as root.";
     try {
-      await K8s(kind.Pod).Apply({
+      const po = await K8s(kind.Pod).Apply({
         metadata: {
           name: "escalated-pod",
           namespace: NAMESPACE,
+          labels: {
+            "zarf.dev/agent": "ignore",
+          },
         },
         spec: {
           containers: [
@@ -78,6 +85,7 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
+      expect(po).toBeUndefined();
       mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
     } catch (error) {
       expect(error).toBeDefined();
@@ -87,10 +95,13 @@ describe("KSI Continuous Scanning", () => {
   it("does not allow mounting to hostpath", async () => {
     const controlMessage = "Volume kubelet-dir has a disallowed volume type of 'hostPath'.";
     try {
-      await K8s(kind.Pod).Apply({
+      const po = await K8s(kind.Pod).Apply({
         metadata: {
           name: "hostpath-volume",
           namespace: NAMESPACE,
+          labels: {
+            "zarf.dev/agent": "ignore",
+          },
         },
         spec: {
           containers: [
@@ -116,6 +127,7 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
+      expect(po).toBeUndefined();
       mapControl(controls.Storage, `FAIL - ${controlMessage}`);
     } catch (error) {
       expect(error).toBeDefined();
@@ -126,10 +138,13 @@ describe("KSI Continuous Scanning", () => {
   it("requires volumes to be readOnly", async () => {
     const controlMessage = "hostPath volume 'kubelet-dir' must be mounted as readOnly.";
     try {
-      await K8s(kind.Pod).Apply({
+      const po = await K8s(kind.Pod).Apply({
         metadata: {
           name: "hostpath-volume",
           namespace: NAMESPACE,
+          labels: {
+            "zarf.dev/agent": "ignore",
+          },
         },
         spec: {
           containers: [
@@ -155,6 +170,7 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
+      expect(po).toBeUndefined();
       mapControl(controls.Storage, `FAIL - ${controlMessage}`);
     } catch (error) {
       expect(error).toBeDefined();
