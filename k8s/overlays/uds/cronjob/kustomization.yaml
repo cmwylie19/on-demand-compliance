@@ -6,7 +6,7 @@ resources:
 
 patches:
   - target:
-      kind: Job
+      kind: CronJob
       name: compliance
     patch: |-
       - op: replace
