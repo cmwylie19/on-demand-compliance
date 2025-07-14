@@ -4,7 +4,7 @@ metadata:
   name: compliance-rolebinding
 roleRef:
   apiGroup: rbac.authorization.k8s.io
-  kind: Role
+  kind: ClusterRole
   name: compliance-role
 subjects:
   - kind: ServiceAccount
