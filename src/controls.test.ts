@@ -36,7 +36,7 @@ describe("KSI Continuous Scanning", () => {
     try {
       const po = await K8s(kind.Pod).Apply({
         metadata: {
-          name: "escalated-pod",
+          name: "priv-escalated-pod",
           namespace: NAMESPACE,
           labels: {
             "zarf.dev/agent": "ignore",
@@ -54,8 +54,10 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
-      expect(po).toBeUndefined();
       mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
+      expect.fail(
+        `FAIL - Was able to create a pod with privilege escalation: ${po?.metadata?.name}`,
+      );
     } catch (error) {
       expect(error).toBeDefined();
       mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
@@ -67,7 +69,7 @@ describe("KSI Continuous Scanning", () => {
     try {
       const po = await K8s(kind.Pod).Apply({
         metadata: {
-          name: "escalated-pod",
+          name: "root-pod",
           namespace: NAMESPACE,
           labels: {
             "zarf.dev/agent": "ignore",
@@ -85,8 +87,8 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
-      expect(po).toBeUndefined();
       mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
+      expect.fail(`FAIL - Was able to create a pod running as root: ${po?.metadata?.name}`);
     } catch (error) {
       expect(error).toBeDefined();
       mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
@@ -127,8 +129,8 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
-      expect(po).toBeUndefined();
       mapControl(controls.Storage, `FAIL - ${controlMessage}`);
+      expect.fail(`FAIL - Was able to create a pod hostPath volume: ${po?.metadata?.name}`);
     } catch (error) {
       expect(error).toBeDefined();
       mapControl(controls.Storage, `PASS - ${controlMessage}`);
@@ -140,7 +142,7 @@ describe("KSI Continuous Scanning", () => {
     try {
       const po = await K8s(kind.Pod).Apply({
         metadata: {
-          name: "hostpath-volume",
+          name: "nonread-only-volume",
           namespace: NAMESPACE,
           labels: {
             "zarf.dev/agent": "ignore",
@@ -170,8 +172,10 @@ describe("KSI Continuous Scanning", () => {
           ],
         },
       });
-      expect(po).toBeUndefined();
       mapControl(controls.Storage, `FAIL - ${controlMessage}`);
+      expect.fail(
+        `FAIL - Was able to create a pod with a non-readonly volume: ${po?.metadata?.name}`,
+      );
     } catch (error) {
       expect(error).toBeDefined();
       mapControl(controls.Storage, `PASS - ${controlMessage}`);

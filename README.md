@@ -34,13 +34,16 @@ Compliance report written to /Users/cmwylie19/on-demand-compliance/src/complianc
 
 Usage is driven through Kustomize and will depend on the environment on which you are deploying. You can decide to deploy `job` or `cronjob` depending on your needs.
 
+### Out of cluster
+
+Run `npm run test`, the results will be generated in a file in `/src`.
 
 ### UDS Core 
 
 To run `on-demand-compliance` in a slim-dev do the following steps:
 
 1. Deploy slim-dev `uds run slim-dev`
-2. Build the compliance image `npm run build:compliance:prod`
+2. Build the compliance image `npm run build:image:prod`
 3. Import the image into the k3d cluster `k3d image import compliance:prod -c uds`
 4. Apply the job `k apply -k k8s/overlays/uds/job`
 5. Get the results `k logs job/compliance --all-pods -n pepr-system`
