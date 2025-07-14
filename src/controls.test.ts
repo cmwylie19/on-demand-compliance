@@ -25,22 +25,38 @@ export const controls = registerControls({
     remarks: "Ensures that all personnel have received security training",
   },
 });
-// Just report
+
 mapControl(
   controls.SecurityTraining,
   "PASS - All employees are required to have security training twice per year.",
 );
+
 describe("KSI Continuous Scanning", () => {
-  it("does not allow privilege escalation", async () => {
-    const controlMessage = "Privilege escalation is disallowed.";
+  const assertPodIsRejected = async (
+    spec: Record<string, unknown>,
+    control: keyof typeof controls,
+    message: string,
+  ): Promise<void> => {
     try {
-      const po = await K8s(kind.Pod).Apply({
+      await K8s(kind.Pod).Apply(spec);
+      mapControl(controls[control], `FAIL - ${message}`);
+      throw new Error(`FAIL - Pod was created: ${JSON.stringify(spec)}`);
+    } catch (err) {
+      if (!(err instanceof Error) || !err.message.startsWith("FAIL")) {
+        mapControl(controls[control], `PASS - ${message}`);
+      } else {
+        throw err;
+      }
+    }
+  };
+
+  it("does not allow privilege escalation", async () => {
+    await assertPodIsRejected(
+      {
         metadata: {
           name: "priv-escalated-pod",
           namespace: NAMESPACE,
-          labels: {
-            "zarf.dev/agent": "ignore",
-          },
+          labels: { "zarf.dev/agent": "ignore" },
         },
         spec: {
           containers: [
@@ -53,27 +69,19 @@ describe("KSI Continuous Scanning", () => {
             },
           ],
         },
-      });
-      mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
-      expect.fail(
-        `FAIL - Was able to create a pod with privilege escalation: ${po?.metadata?.name}`,
-      );
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
-    }
+      },
+      "SecurityContext",
+      "Privilege escalation is disallowed.",
+    );
   });
 
   it("does not allow containers to run as root", async () => {
-    const controlMessage = "Containers must not run as root.";
-    try {
-      const po = await K8s(kind.Pod).Apply({
+    await assertPodIsRejected(
+      {
         metadata: {
           name: "root-pod",
           namespace: NAMESPACE,
-          labels: {
-            "zarf.dev/agent": "ignore",
-          },
+          labels: { "zarf.dev/agent": "ignore" },
         },
         spec: {
           containers: [
@@ -86,24 +94,19 @@ describe("KSI Continuous Scanning", () => {
             },
           ],
         },
-      });
-      mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
-      expect.fail(`FAIL - Was able to create a pod running as root: ${po?.metadata?.name}`);
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
-    }
+      },
+      "SecurityContext",
+      "Containers must not run as root.",
+    );
   });
+
   it("does not allow mounting to hostpath", async () => {
-    const controlMessage = "Volume kubelet-dir has a disallowed volume type of 'hostPath'.";
-    try {
-      const po = await K8s(kind.Pod).Apply({
+    await assertPodIsRejected(
+      {
         metadata: {
           name: "hostpath-volume",
           namespace: NAMESPACE,
-          labels: {
-            "zarf.dev/agent": "ignore",
-          },
+          labels: { "zarf.dev/agent": "ignore" },
         },
         spec: {
           containers: [
@@ -128,25 +131,19 @@ describe("KSI Continuous Scanning", () => {
             },
           ],
         },
-      });
-      mapControl(controls.Storage, `FAIL - ${controlMessage}`);
-      expect.fail(`FAIL - Was able to create a pod hostPath volume: ${po?.metadata?.name}`);
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.Storage, `PASS - ${controlMessage}`);
-    }
+      },
+      "Storage",
+      "Volume kubelet-dir has a disallowed volume type of 'hostPath'.",
+    );
   });
 
   it("requires volumes to be readOnly", async () => {
-    const controlMessage = "hostPath volume 'kubelet-dir' must be mounted as readOnly.";
-    try {
-      const po = await K8s(kind.Pod).Apply({
+    await assertPodIsRejected(
+      {
         metadata: {
           name: "nonread-only-volume",
           namespace: NAMESPACE,
-          labels: {
-            "zarf.dev/agent": "ignore",
-          },
+          labels: { "zarf.dev/agent": "ignore" },
         },
         spec: {
           containers: [
@@ -171,15 +168,10 @@ describe("KSI Continuous Scanning", () => {
             },
           ],
         },
-      });
-      mapControl(controls.Storage, `FAIL - ${controlMessage}`);
-      expect.fail(
-        `FAIL - Was able to create a pod with a non-readonly volume: ${po?.metadata?.name}`,
-      );
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.Storage, `PASS - ${controlMessage}`);
-    }
+      },
+      "Storage",
+      "hostPath volume 'kubelet-dir' must be mounted as readOnly.",
+    );
   });
 
   it("writes the final compliance report", async () => {
