@@ -2,6 +2,10 @@ name: E2E Test
 
 permissions: read-all
 on:
+  pull_request:
+    branches: ["main"]
+    paths-ignore:
+      - "**.md"
   push:
     branches: ["main"]
     paths-ignore:
@@ -9,6 +13,11 @@ on:
   workflow_dispatch:
   schedule:
     - cron: "0 4 * * *"
+  merge_group:
+    paths-ignore:
+      - "LICENSE"
+      - "CODEOWNERS"
+      - "**.md"
 
 jobs:
   e2e:
