@@ -33,6 +33,7 @@ mapControl(
 describe("KSI Continuous Scanning", () => {
   it("does not allow privilege escalation", async () => {
     const controlMessage = "Privilege escalation is disallowed.";
+    let reported = false;
     try {
       const po = await K8s(kind.Pod).Apply({
         metadata: {
@@ -55,17 +56,20 @@ describe("KSI Continuous Scanning", () => {
         },
       });
       mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
+      reported = true;
       expect.fail(
         `FAIL - Was able to create a pod with privilege escalation: ${po?.metadata?.name}`,
       );
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
+    } catch {
+      if (!reported) {
+        mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
+      }
     }
   });
 
   it("does not allow containers to run as root", async () => {
     const controlMessage = "Containers must not run as root.";
+    let reported = false;
     try {
       const po = await K8s(kind.Pod).Apply({
         metadata: {
@@ -88,14 +92,17 @@ describe("KSI Continuous Scanning", () => {
         },
       });
       mapControl(controls.SecurityContext, `FAIL - ${controlMessage}`);
+      reported = true;
       expect.fail(`FAIL - Was able to create a pod running as root: ${po?.metadata?.name}`);
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
+    } catch {
+      if (!reported) {
+        mapControl(controls.SecurityContext, `PASS - ${controlMessage}`);
+      }
     }
   });
   it("does not allow mounting to hostpath", async () => {
     const controlMessage = "Volume kubelet-dir has a disallowed volume type of 'hostPath'.";
+    let reported = false;
     try {
       const po = await K8s(kind.Pod).Apply({
         metadata: {
@@ -130,15 +137,18 @@ describe("KSI Continuous Scanning", () => {
         },
       });
       mapControl(controls.Storage, `FAIL - ${controlMessage}`);
+      reported = true;
       expect.fail(`FAIL - Was able to create a pod hostPath volume: ${po?.metadata?.name}`);
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.Storage, `PASS - ${controlMessage}`);
+    } catch {
+      if (!reported) {
+        mapControl(controls.Storage, `PASS - ${controlMessage}`);
+      }
     }
   });
 
   it("requires volumes to be readOnly", async () => {
     const controlMessage = "hostPath volume 'kubelet-dir' must be mounted as readOnly.";
+    let reported = false;
     try {
       const po = await K8s(kind.Pod).Apply({
         metadata: {
@@ -173,12 +183,14 @@ describe("KSI Continuous Scanning", () => {
         },
       });
       mapControl(controls.Storage, `FAIL - ${controlMessage}`);
+      reported = true;
       expect.fail(
         `FAIL - Was able to create a pod with a non-readonly volume: ${po?.metadata?.name}`,
       );
-    } catch (error) {
-      expect(error).toBeDefined();
-      mapControl(controls.Storage, `PASS - ${controlMessage}`);
+    } catch {
+      if (!reported) {
+        mapControl(controls.Storage, `PASS - ${controlMessage}`);
+      }
     }
   });
 

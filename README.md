@@ -2,7 +2,6 @@
 
 This application runs compliance checks on Kubernetes clusters using a job or cronjob.
 
-
 ```bash
 > npm run test
 
@@ -29,8 +28,7 @@ Compliance report written to /Users/cmwylie19/on-demand-compliance/src/complianc
 
 ```
 
-
-## Usage 
+## Usage
 
 Usage is driven through Kustomize and will depend on the environment on which you are deploying. You can decide to deploy `job` or `cronjob` depending on your needs.
 
@@ -38,7 +36,7 @@ Usage is driven through Kustomize and will depend on the environment on which yo
 
 Run `npm run test`, the results will be generated in a file in `/src`.
 
-### UDS Core 
+### UDS Core
 
 To run `on-demand-compliance` in a slim-dev do the following steps:
 
@@ -56,8 +54,7 @@ To see what you are deploying before you deploy you can use:
 kubectl kustomize k8s/overlays/uds/job
 ```
 
-
-### Generic Kubernetes Cluster 
+### Generic Kubernetes Cluster
 
 1. Deploy your cluster: `k3d cluster create`
 2. Build the compliance image `npm run build:image:prod`
