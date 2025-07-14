@@ -3,6 +3,6 @@ kind: Kustomization
 
 resources:
   - compliance-cronjob.yaml
-  - compliance-role.yaml
-  - compliance-rolebinding.yaml
+  - compliance-clusterrole.yaml
+  - compliance-clusterrolebinding.yaml
   - compliance-sa.yaml

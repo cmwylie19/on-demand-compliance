@@ -6,7 +6,7 @@ resources:
 
 patches:
   - target:
-      kind: Job
+      kind: CronJob
       name: compliance
     patch: |-
       - op: replace
@@ -16,7 +16,7 @@ patches:
         path: /spec/jobTemplate/spec/template/spec/containers/0/env
         value: 
           - name: COMPLIANCE_NAMESPACE
-            value: "pepr-system"
+            value: "default"
           - name: COMPLIANCE_ENVIRONMENT
             value: "production"
 
