@@ -9,10 +9,31 @@ updates:
       interval: daily
     groups:
       production-dependencies:
-        dependency-type: production
+        dependency-type: "production"
       development-dependencies:
-        dependency-type: development
+        dependency-type: "development"
+
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: daily
+
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: daily
+
+  - package-ecosystem: docker
+    directory: /config
+    schedule:
+      interval: daily
+    registries:
+      - rapidfort
+
+registries:
+  rapidfort:
+    type: "docker-registry"
+    url: "quay.io"
+    username: "${{ secrets.RAPIDFORT_USERNAME }}"
+    password: "${{ secrets.RAPIDFORT_PASSWORD }}"
+    replaces-base: true
