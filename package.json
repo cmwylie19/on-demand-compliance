@@ -35,8 +35,8 @@
     "typescript": "^5.8.3"
   },
   "dependencies": {
-    "compliance-reporter": "^0.1.1",
-    "kubernetes-fluent-client": "^3.8.0",
+    "compliance-reporter": "^0.1.2",
+    "kubernetes-fluent-client": "^3.9.0",
     "vitest": "^3.2.4"
   }
 }
