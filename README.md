@@ -28,6 +28,14 @@ Compliance report written to /Users/cmwylie19/on-demand-compliance/src/complianc
 
 ```
 
+## Goals
+
+- To be able to block CI if compliance requirements are not met.
+- To be able to run compliance checks on demand against a cluster.
+- To be able to report on compliance things that have nothing to do with a cluster or Kubernetes.
+- Generic enough to be used in any Kubernetes cluster or Kubernetes flavor.
+
+
 ## Usage
 
 Usage is driven through Kustomize and will depend on the environment on which you are deploying. You can decide to deploy `job` or `cronjob` depending on your needs.
