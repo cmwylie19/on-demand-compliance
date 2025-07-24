@@ -26,17 +26,17 @@
     "@commitlint/cli": "^19.8.1",
     "@commitlint/config-conventional": "^19.8.1",
     "@eslint/eslintrc": "^3.3.1",
-    "@typescript-eslint/eslint-plugin": "^8.37.0",
+    "@typescript-eslint/eslint-plugin": "^8.38.0",
     "eslint": "^9.31.0",
-    "eslint-plugin-jsdoc": "^51.4.0",
+    "eslint-plugin-jsdoc": "^51.4.1",
     "husky": "^9.1.7",
     "lint-staged": "^16.1.2",
     "prettier": "^3.6.2",
     "typescript": "^5.8.3"
   },
   "dependencies": {
-    "compliance-reporter": "^0.1.1",
-    "kubernetes-fluent-client": "^3.8.0",
+    "compliance-reporter": "^0.1.2",
+    "kubernetes-fluent-client": "^3.9.0",
     "vitest": "^3.2.4"
   }
 }
