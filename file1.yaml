@@ -14,5 +14,5 @@ components:
         namespace: pepr-system
         files:
         # @mapStart 123e4567-e89b-12d3-a456-426614174000
-          - pepr-module-static-test.yaml
+          - pepr-module-static-tests.yaml
         # @mapEnd 123e4567-e89b-12d3-a456-426614174000
