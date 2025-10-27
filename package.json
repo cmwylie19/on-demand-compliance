@@ -23,16 +23,16 @@
   },
   "homepage": "https://github.com/defenseunicorns/on-demand-compliance#readme",
   "devDependencies": {
-    "@commitlint/cli": "^19.8.1",
-    "@commitlint/config-conventional": "^19.8.1",
+    "@commitlint/cli": "^20.1.0",
+    "@commitlint/config-conventional": "^20.0.0",
     "@eslint/eslintrc": "^3.3.1",
-    "@typescript-eslint/eslint-plugin": "^8.38.0",
-    "eslint": "^9.31.0",
-    "eslint-plugin-jsdoc": "^51.4.1",
+    "@typescript-eslint/eslint-plugin": "^8.46.2",
+    "eslint": "^9.38.0",
+    "eslint-plugin-jsdoc": "^61.1.9",
     "husky": "^9.1.7",
-    "lint-staged": "^16.1.2",
+    "lint-staged": "^16.2.6",
     "prettier": "^3.6.2",
-    "typescript": "^5.8.3"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
     "compliance-reporter": "^0.1.2",
